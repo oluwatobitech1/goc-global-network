@@ -15,6 +15,12 @@
   --ivory-2: #ebe6da;       /* ivory rule / sunken surface */
   --white: #ffffff;
 
+  /* Secondary accent — Ember (burnt orange): energy and action points, used sparingly.
+     Navy text on ember 5.8:1 · ember on navy 5.8:1 · never white text on ember. */
+  --ember: #e26a2c;
+  --ember-ink: #b4471a;       /* ember TEXT on cream/white/ivory (5.1:1+) */
+  --ember-soft: rgba(226, 106, 44, 0.14);
+
   /* Text */
   --ink: #0f1826;
   --ink-muted: #3e485a;      /* 8.0:1 on ivory */
@@ -61,9 +67,13 @@
   --container: 1240px;
   --gutter: clamp(20px, 5vw, 48px);
   --section-y: clamp(80px, 10vw, 136px);
-  --radius-sm: 4px;
-  --radius: 8px;
-  --header-h: 84px;
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --header-h: 116px;        /* utility bar + main bar */
+  --cream: #faf8f3;         /* lightest surface */
 
   /* Elevation & motion */
   --shadow-card: 0 1px 2px rgba(8, 15, 27, 0.06), 0 12px 32px -12px rgba(8, 15, 27, 0.18);

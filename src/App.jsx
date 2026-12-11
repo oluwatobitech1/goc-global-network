@@ -3,13 +3,11 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Hero from './components/sections/Hero';
 import About from './components/sections/About';
-import Statistics from './components/sections/Statistics';
 import Services from './components/sections/Services';
 import Leadership from './components/sections/Leadership';
 import WhyChooseUs from './components/sections/WhyChooseUs';
 import Contact from './components/sections/Contact';
 import TaglineBand from './components/sections/TaglineBand';
-import ServicesTicker from './components/sections/ServicesTicker';
 
 export default function App() {
   return (
@@ -24,13 +22,11 @@ export default function App() {
         <main id="main">
           <Hero />
           <About />
-          <Statistics />
           <Services />
           <Leadership />
           <TaglineBand />
           <WhyChooseUs />
           <Contact />
-          <ServicesTicker />
         </main>
         <Footer />
       </MotionConfig>

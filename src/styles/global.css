@@ -6,7 +6,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) - 8px);
+  scroll-padding-top: 88px; /* visible header height once scrolled */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -17,13 +17,15 @@ body {
   font-weight: 400;
   line-height: 1.75;
   color: var(--ink);
-  background: var(--ivory);
+  background: var(--cream);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
 img { display: block; max-width: 100%; }
+/* Clip (not hide) sideways overflow from slide-in reveals; keeps sticky elements working */
+main, footer { overflow-x: clip; }
 p { max-width: 68ch; } /* comfortable line length */
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -53,6 +55,7 @@ h3 { font-weight: 600; } /* card headings: semibold */
 
 .section { padding-block: var(--section-y); position: relative; }
 .section--ivory { background: var(--ivory); color: var(--ink); }
+.section--cream { background: var(--cream); color: var(--ink); }
 .section--white { background: var(--white); color: var(--ink); }
 .section--navy { background: var(--navy); color: var(--on-dark); }
 .section--slate { background: var(--slate); color: var(--on-dark); }

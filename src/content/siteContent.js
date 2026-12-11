@@ -1,41 +1,21 @@
 /**
  * GOC Global Network — single source of truth for all website copy.
  *
- * HOW TO USE
- * - Every piece of text on the site comes from this file. Components never hard-code copy.
- * - Values written as tbc('…') are placeholders for content that must be copied
- *   word-for-word from the current website (gocglobalnetwork.lovable.app).
- *   They render with a dashed underline so nothing unconfirmed can go live unnoticed.
- *   Replace tbc('…') with a plain string once the real text is pasted in.
- * - Verified from the live site's metadata: company name and the core business message.
- * - Supplied in the brief: CEO name (Amb. Godwin Okoro) and the eight-category services structure.
+ * Every piece of text on the site comes from this file; components never hard-code copy.
+ * Wording is newly written for the redesign. The facts behind it are unchanged from the
+ * original website: company name, service names, figures, leadership and contact details.
  */
 
-// Photos taken from the current website (see src/assets/images)
+// Photos from the current website (see src/assets/images)
 import aboutTeam from '../assets/images/about-team.jpg';
 import heroTeam from '../assets/images/hero-team.jpg';
 
 export const tbc = (hint) => ({ tbc: hint });
 
-// Photography (Unsplash, free licence). Swap for GOC's own photography when available.
-// Each photo carries a srcSet so phones download a small file and large screens a sharp one.
-// For local files use a plain path instead, e.g. hero: '/images/hero.jpg'.
-const unsplash = (id, widths) => {
-  const url = (w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=78`;
-  return {
-    src: url(widths[Math.floor(widths.length / 2)]),
-    srcSet: widths.map((w) => `${url(w)} ${w}w`).join(', '),
-  };
-};
-
 export const images = {
-  // From the current website's hero (headline text digitally removed)
-  hero: heroTeam,
-  // From the current website's About section
-  about: aboutTeam,
-  whyChooseUs: unsplash('photo-1477959858617-67f85cf4f1df', [640, 1024, 1600, 2400]),
-  // Official portrait of Amb. Godwin Okoro: add the file to /public/images/ceo.jpg,
-  // then set this to '/images/ceo.jpg'. Until then a monogram plate is shown (no broken request).
+  hero: heroTeam, // original hero photo (old headline digitally removed)
+  about: aboutTeam, // original About photo
+  // Official portrait of Amb. Godwin Okoro: add /public/images/ceo.jpg and set '/images/ceo.jpg'.
   ceo: '',
 };
 
@@ -43,9 +23,9 @@ export const company = {
   name: 'GOC Global Network',
   shortName: 'GOC',
   descriptor: 'Global Network',
-  // From the live site's meta description
   summary:
-    'A dynamic multi-sector enterprise empowering individuals, transforming communities and building sustainable economic ecosystems across Africa and beyond.',
+    'A multi-sector enterprise growing skills, opportunity and enterprise across Africa and beyond.',
+  location: 'Gudu-Apo, Abuja',
 };
 
 export const navigation = [
@@ -58,26 +38,26 @@ export const navigation = [
 ];
 
 export const hero = {
-  eyebrow: 'Multi-sector enterprise · Africa and beyond',
-  // Supplied headline and description (Stage 2 brief)
-  headline: ['Empowering People.', 'Transforming Communities.', 'Building Nations.'],
-  subheadline: 'A Global Leader in Skills Development, Real Estate, Mentorship & Enterprise Solutions.',
-  // The four focus areas named in the description, shown in the band under the hero
-  focusAreas: ['Skills Development', 'Real Estate', 'Mentorship', 'Enterprise Solutions'],
-  primaryCta: { label: 'Discover More', href: '#about' },
-  secondaryCta: { label: 'Contact Us', href: '#contact' },
+  eyebrow: 'Abuja, Nigeria · Working across Africa and beyond',
+  headline: ['We grow people,', 'lift communities', 'and help build nations.'],
+  // Short statement used by the moving tagline band
+  tagline: ['Growing people', 'Lifting communities', 'Building nations'],
+  subheadline:
+    'One network bringing together skills development, mentorship, real estate and enterprise solutions — so that growth reaches further and lasts longer.',
+  primaryCta: { label: 'Explore what we do', href: '#services' },
+  secondaryCta: { label: 'Speak with our team', href: '#contact' },
+  focusAreas: ['Skills Development', 'Mentorship', 'Real Estate', 'Enterprise Solutions', 'Community Development'],
 };
 
 export const about = {
-  // Copy as on the current website
-  eyebrow: 'About us',
-  title: 'Who We Are',
+  eyebrow: 'Our story',
+  title: 'Many sectors, one purpose: lasting growth.',
   lead:
-    'GOC Global Network is a dynamic multi-sector enterprise committed to empowering individuals, transforming communities and building sustainable economic ecosystems across Africa and beyond.',
+    'GOC Global Network brings several areas of expertise under one roof, with a single aim — to help individuals rise, communities flourish and economies grow sustainably across Africa and beyond.',
   paragraphs: [
-    'With a focus on mentorship, skills development, real estate, and enterprise solutions, we create pathways for sustainable growth and meaningful impact across diverse sectors.',
+    'Our work spans mentorship, skills development, real estate and enterprise solutions. Together they open practical routes to progress and create impact that reaches across sectors.',
   ],
-  focusTitle: 'Where we focus',
+  focusTitle: 'Where our work is focused',
   focusAreas: [
     { icon: 'Users', label: 'Mentorship' },
     { icon: 'GraduationCap', label: 'Skills development' },
@@ -87,146 +67,136 @@ export const about = {
   ],
 };
 
-// Figures as displayed on the existing website (Stage 3 brief). Do not estimate or round.
+// Figures as displayed on the existing website. Do not estimate or round.
 export const statistics = [
-  { value: 500, suffix: '+', label: 'Mentees' },
-  { value: 8, suffix: '', label: 'Service Sectors' },
-  { value: 10, suffix: '+', label: 'Years Experience' },
-  { value: 1000, suffix: '+', label: 'Lives Impacted' },
+  { value: 500, suffix: '+', label: 'Mentees guided' },
+  { value: 8, suffix: '', label: 'Service sectors' },
+  { value: 10, suffix: '+', label: 'Years of experience' },
+  { value: 1000, suffix: '+', label: 'Lives impacted' },
 ];
 
-/**
- * Services — the eight existing service categories.
- * icon: any Lucide icon name exported from src/components/ui/icons.js
- */
-/**
- * Services — the eight existing service categories, names, descriptions and icons
- * as on the current website.
- * icon: a name registered in src/components/ui/icons.jsx
- */
+/** The eight service categories (names unchanged); descriptions rewritten from the originals. */
 export const services = {
   eyebrow: 'What we do',
-  title: 'Our Services',
-  intro: null,
+  title: 'Eight sectors working as one network.',
+  intro: 'Choose a sector to see how we help.',
   items: [
     {
       icon: 'GraduationCap',
       name: 'High Income Skills Development',
       description:
-        'Equipping individuals with market-relevant, high-demand skills that drive financial independence and career growth.',
+        'We train people in skills the market is asking for — the kind that open doors to better careers and greater financial independence.',
     },
     {
       icon: 'Users',
       name: 'Mentorship Programs',
       description:
-        'Structured mentorship connecting aspiring professionals with seasoned leaders for guidance and personal development.',
+        'Structured mentorship that pairs ambitious professionals with experienced leaders for direction, accountability and personal growth.',
     },
     {
       icon: 'BookOpen',
       name: 'Education Support & Special Needs',
       description:
-        'Inclusive educational programs that support learners of all abilities, fostering equal opportunity in learning.',
+        'Inclusive learning support built around every ability, so that each learner has a fair chance to succeed.',
     },
     {
       icon: 'Building2',
       name: 'Real Estate & Facility Management',
       description:
-        'Strategic real estate investments and facility solutions that drive community development and value creation.',
+        'Considered real estate investment and facility solutions that add value and strengthen the communities around them.',
     },
     {
       icon: 'Globe2',
       name: 'Global Marketing Solutions',
       description:
-        'Comprehensive marketing strategies that amplify brand presence across local and international markets.',
+        'Marketing strategy that raises a brand’s profile and reach, at home and in international markets.',
     },
     {
       icon: 'Lightbulb',
       name: 'Technopreneurship & Innovation',
       description:
-        'Empowering tech-driven entrepreneurs with tools, mentorship, and platforms to build scalable solutions.',
+        'Tools, mentorship and platforms that help technology-driven founders turn ideas into solutions that scale.',
     },
     {
       icon: 'HeartHandshake',
       name: 'Community Development & Outreach',
       description:
-        'Grassroots programs that uplift communities through youth empowerment, social programs, and civic engagement.',
+        'Grassroots initiatives — youth empowerment, social programmes and civic engagement — that lift communities from within.',
     },
     {
       icon: 'HardHat',
       name: 'General Contracting & Construction',
       description:
-        'Delivering quality infrastructure projects with precision, from residential builds to commercial developments.',
+        'Infrastructure delivered with care and precision, from homes to commercial developments.',
     },
   ],
-  cta: { label: 'Discuss a service with our team', href: '#contact' },
+  cta: { label: 'Discuss this with our team', href: '#contact' },
 };
 
 export const leadership = {
-  eyebrow: 'Our leader',
-  title: 'Meet Our CEO',
+  eyebrow: 'Leadership',
+  title: 'The vision behind the network',
   ceo: {
     name: 'Amb. Godwin Okoro',
     initials: 'GO',
     role: 'CEO & Founder',
     organisation: 'GOC Global Network',
-    // Biography as on the current website
+    statement:
+      'An entrepreneur and strategic development advocate driven by one conviction: when people are empowered, economies grow.',
     bio: [
-      'Godwin Okoro is a visionary entrepreneur, transformational leader and strategic development advocate with a passion for economic empowerment and human capital advancement.',
-      'Founder and CEO of GOC Global Network, he has built a diversified enterprise platform bridging innovation, mentorship, enterprise development and infrastructure solutions. His leadership has impacted thousands of lives across Africa and beyond, driving sustainable growth in communities and industries alike.',
+      'Amb. Godwin Okoro is a visionary entrepreneur and transformational leader with a deep commitment to economic empowerment and the development of human potential.',
+      'As Founder and CEO, he has shaped GOC Global Network into a diversified enterprise platform connecting innovation, mentorship, enterprise development and infrastructure. Under his leadership, the network has touched thousands of lives across Africa and beyond, supporting sustainable growth in communities and industries alike.',
     ],
-    // Optional. Leave null / [] unless the current site shows them. Never add unlisted achievements.
     quote: null,
     credentials: [],
   },
 };
 
-/** Why Choose Us — the four existing advantages, text and icons as on the current website. */
+/** The four existing advantages (titles unchanged); text rewritten from the originals. */
 export const whyChooseUs = {
-  eyebrow: 'Our advantage',
-  title: 'Why Choose Us',
-  intro: null, // optional introductory line
+  eyebrow: 'Why GOC',
+  title: 'Four reasons partners choose us',
+  intro: null,
   points: [
     {
       icon: 'Globe2',
       title: 'Global Network',
-      text: 'A far-reaching network of partners, mentors and stakeholders across Africa and beyond.',
+      text: 'An extensive web of partners, mentors and stakeholders that stretches across Africa and beyond.',
     },
     {
       icon: 'TrendingUp',
       title: 'Proven Results',
-      text: 'Over a decade of measurable impact in skills development, enterprise growth and community transformation.',
+      text: 'More than ten years of measurable progress in skills development, enterprise growth and community change.',
     },
     {
       icon: 'Award',
       title: 'Expert Mentorship',
-      text: 'Access to seasoned professionals and thought leaders who guide individuals to their fullest potential.',
+      text: 'Direct access to seasoned professionals and thought leaders who help people reach their full potential.',
     },
     {
       icon: 'Heart',
       title: 'Community Impact',
-      text: 'Deep roots in community development, empowering youth and underserved populations through actionable programs.',
+      text: 'Programmes rooted in community life that open real opportunities for young people and the underserved.',
     },
   ],
 };
 
 export const contact = {
-  eyebrow: 'Get in touch',
-  title: 'Contact Us',
-  intro: null,
-  // Existing contact information (Stage 5 brief)
+  eyebrow: 'Contact',
+  title: 'Let’s start a conversation.',
+  intro: 'Call, email or visit our Abuja office — or send us a message and we’ll take it from there.',
   details: {
     phone: '+234 707 110 8647',
     email: 'gocglobalnetwork@gmail.com',
     addressLines: ['No. 45 David Ejoor Street,', 'Beside Ibeto Hotel, Gudu-Apo,', 'Abuja, Nigeria.'],
   },
-  // Used for the map embed and the "Get directions" link
   mapQuery: 'No. 45 David Ejoor Street, Gudu-Apo, Abuja, Nigeria',
   form: {
     subjects: ['General enquiry', 'Partnership', 'Services', 'Mentorship', 'Media'],
   },
 };
 
-// Social profiles — add the real URLs. Entries with an empty url are shown as inactive.
+// Social profiles — add the real URLs. Entries with an empty url show the icon without a link.
 export const social = [
   { network: 'facebook', label: 'Facebook', url: '' },
   { network: 'instagram', label: 'Instagram', url: '' },
@@ -235,7 +205,8 @@ export const social = [
 ];
 
 export const footer = {
-  tagline: 'Empowering People. Transforming Communities. Building Nations.',
+  tagline: 'Growing people. Lifting communities. Building nations.',
   summary: company.summary,
+  cta: { title: 'Ready to grow with us?', label: 'Get in touch', href: '#contact' },
   legal: `© ${new Date().getFullYear()} GOC Global Network. All rights reserved.`,
 };

@@ -1,23 +1,21 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import './ui.css';
 
 /**
- * variant: 'primary' (gold) | 'outline-light' (on dark) | 'outline-dark' (on light)
+ * Pill button with an optional arrow badge.
+ * variant: 'primary' (navy, for light sections) | 'gold' (for dark sections)
+ *        | 'outline-dark' (on light) | 'outline-light' (on dark)
  */
-export default function Button({
-  href,
-  children,
-  variant = 'primary',
-  arrow = false,
-  type = 'button',
-  className = '',
-  ...rest
-}) {
-  const cls = `btn btn--${variant} ${className}`.trim();
+export default function Button({ href, children, variant = 'primary', arrow = false, type = 'button', className = '', ...rest }) {
+  const cls = `btn btn--${variant} ${arrow ? 'btn--arrow' : ''} ${className}`.replace(/\s+/g, ' ').trim();
   const content = (
     <>
-      <span>{children}</span>
-      {arrow && <ArrowRight className="btn__arrow" size={18} strokeWidth={2} aria-hidden="true" />}
+      <span className="btn__label">{children}</span>
+      {arrow && (
+        <span className="btn__badge" aria-hidden="true">
+          <ArrowUpRight size={18} strokeWidth={2.2} />
+        </span>
+      )}
     </>
   );
 

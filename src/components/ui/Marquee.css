@@ -44,6 +44,8 @@
   background: var(--gold);
 }
 
+.marquee__item:nth-child(even) .marquee__sep { background: var(--ember); }
+
 /* ---------- Display: large serif statement ---------- */
 .marquee--display .marquee__item {
   gap: clamp(var(--space-6), 4vw, var(--space-9));
@@ -65,6 +67,7 @@
   transform: rotate(45deg);
   background: var(--gold);
 }
+.marquee--display .marquee__item:nth-child(even) .marquee__sep { background: var(--ember); }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee__track { animation: none !important; transform: none; }
