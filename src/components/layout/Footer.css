@@ -1,0 +1,134 @@
+.footer {
+  background: var(--navy);
+  color: var(--on-dark-muted);
+  border-top: 1px solid rgba(201, 164, 77, 0.35);
+}
+
+/* Brand statement row */
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: end;
+  padding-block: clamp(var(--space-9), 8vw, var(--space-10)) var(--space-8);
+  border-bottom: 1px solid var(--line-dark);
+}
+.footer__summary { margin-top: var(--space-5); max-width: 440px; font-size: var(--fs-small); line-height: 1.75; font-weight: 500; }
+.footer__tagline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+
+/* Link columns */
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  padding-block: var(--space-8);
+}
+.footer__heading {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: var(--space-5);
+}
+.footer__heading--social { margin-top: var(--space-7); }
+
+.footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.footer__col a {
+  position: relative;
+  text-decoration: none;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  transition: color 0.3s var(--ease);
+}
+.footer__col a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.footer__col a:hover { color: var(--ivory); }
+.footer__col a:hover::after { transform: scaleX(1); }
+.footer__services { grid-template-columns: minmax(0, 1fr); column-gap: var(--space-6); }
+
+.footer__contact li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.footer__contact svg { flex: none; margin-top: 4px; color: var(--gold); }
+.footer__contact address { font-style: normal; }
+
+.footer__social { display: flex !important; gap: var(--space-2) !important; }
+.footer__social a,
+.footer__social span:not(.sr-only) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 241, 233, 0.24);
+  background: rgba(244, 241, 233, 0.04);
+  color: var(--ivory);
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.footer__social a:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.footer__social .is-inactive { cursor: default; }
+
+/* Bottom bar */
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--line-dark);
+  font-size: 0.875rem;
+}
+.footer__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--ivory);
+  transition: color 0.3s var(--ease);
+}
+.footer__back svg { transition: transform 0.3s var(--ease); }
+.footer__back:hover { color: var(--gold); }
+.footer__back:hover svg { transform: translateY(-3px); }
+
+@media (min-width: 640px) {
+  .footer__services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .footer__grid { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+  .footer__col:last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .footer__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-10); }
+  .footer__tagline { text-align: right; }
+  .footer__grid { grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-9); }
+  .footer__col:last-child { grid-column: auto; }
+}

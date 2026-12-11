@@ -1,0 +1,5 @@
+.tagline-band {
+  background: var(--navy);
+  padding-block: clamp(var(--space-7), 5vw, var(--space-9));
+  border-block: 1px solid rgba(201, 164, 77, 0.25);
+}

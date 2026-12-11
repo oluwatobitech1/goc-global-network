@@ -1,0 +1,6 @@
+.services-ticker {
+  background: var(--gold);
+  padding-block: var(--space-4);
+}
+.services-ticker .marquee--band .marquee__item { color: var(--navy); font-weight: 700; }
+.services-ticker .marquee--band .marquee__sep { background: var(--navy); }

@@ -1,0 +1,73 @@
+/* ==========================================================
+   GOC Global Network — Design tokens
+   ========================================================== */
+:root {
+  /* Brand palette */
+  --navy: #080f1b;
+  --navy-2: #0d1726;        /* raised surface on navy */
+  --slate: #1b2738;
+  --gold: #c9a44d;
+  --gold-ink: #82631e;      /* gold TEXT on ivory/white — 4.96:1 on ivory, 5.6:1 on white (WCAG AA) */
+                            /* Rule: --gold is for text only on navy/slate (8.1:1 / 6.4:1); on light grounds
+                               it is used for lines, frames and icon fills, never body or label text. */
+  --gold-soft: rgba(201, 164, 77, 0.14);
+  --ivory: #f4f1e9;
+  --ivory-2: #ebe6da;       /* ivory rule / sunken surface */
+  --white: #ffffff;
+
+  /* Text */
+  --ink: #0f1826;
+  --ink-muted: #3e485a;      /* 8.0:1 on ivory */
+  --on-dark: #f4f1e9;
+  --on-dark-muted: rgba(244, 241, 233, 0.8);
+  --line-dark: rgba(244, 241, 233, 0.12);
+  --line-light: rgba(15, 24, 38, 0.1);
+
+  /* Typography */
+  /* GOC's existing brand typefaces */
+  --font-serif: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Type scale — desktop targets from the typography brief */
+  --fs-display: clamp(2.5rem, 1.4rem + 3.4vw, 4.25rem);     /* hero: 40px mobile → 68px desktop */
+  --fs-h2: clamp(2rem, 1.35rem + 2.2vw, 3rem);              /* section titles: 32 → 48px */
+  --fs-h3: clamp(1.3125rem, 1.2rem + 0.35vw, 1.5625rem);    /* card titles: 21 → 25px */
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.1875rem);   /* lead paragraphs: 18 → 19px */
+  --fs-body: 1.0625rem;                                     /* body: 17px */
+  --fs-card: 1rem;                                          /* card descriptions: 16px */
+  --fs-small: 0.9375rem;                                    /* small text, nav, buttons: 15px */
+  --fs-label: 0.8125rem;                                    /* labels/eyebrows: 13px */
+
+  /* Spacing scale (8px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 56px;
+  --space-9: 64px;
+  --space-10: 96px;
+  --space-11: 128px;
+
+  /* Breakpoints (reference — CSS custom properties can't be used inside @media)
+     sm 640px  large phone      → min-width: 640px  / max-width: 639px
+     md 768px  tablet           → min-width: 768px  / max-width: 767px
+     lg 1024px laptop, full nav → min-width: 1024px
+     xl 1280px desktop          → min-width: 1280px */
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --section-y: clamp(80px, 10vw, 136px);
+  --radius-sm: 4px;
+  --radius: 8px;
+  --header-h: 84px;
+
+  /* Elevation & motion */
+  --shadow-card: 0 1px 2px rgba(8, 15, 27, 0.06), 0 12px 32px -12px rgba(8, 15, 27, 0.18);
+  --shadow-lift: 0 2px 4px rgba(8, 15, 27, 0.08), 0 24px 48px -16px rgba(8, 15, 27, 0.28);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.45s;
+}

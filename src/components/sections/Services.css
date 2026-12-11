@@ -1,0 +1,132 @@
+.services {
+  background:
+    radial-gradient(60% 50% at 100% 0%, rgba(27, 39, 56, 0.9), transparent 70%),
+    var(--navy);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Animated background: two soft lights drift slowly behind the grid */
+.services::before,
+.services::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 70vw;
+  height: 70vw;
+  max-width: 900px;
+  max-height: 900px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.services::before {
+  top: -20%;
+  left: -15%;
+  background: radial-gradient(circle, rgba(201, 164, 77, 0.09), transparent 62%);
+  animation: drift-a 22s ease-in-out infinite alternate;
+}
+.services::after {
+  bottom: -25%;
+  right: -15%;
+  background: radial-gradient(circle, rgba(27, 39, 56, 0.95), transparent 65%);
+  animation: drift-b 26s ease-in-out infinite alternate;
+}
+@keyframes drift-a { to { transform: translate3d(25%, 18%, 0) scale(1.15); } }
+@keyframes drift-b { to { transform: translate3d(-20%, -15%, 0) scale(1.1); } }
+
+.services__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: end;
+  margin-bottom: clamp(48px, 6vw, 72px);
+}
+.services__head--solo { grid-template-columns: minmax(0, 1fr) !important; }
+.services__intro { color: var(--on-dark-muted); font-size: var(--fs-lead); line-height: 1.7; max-width: 480px; }
+
+/* Ruled ledger grid: cells share hairlines rather than floating as separate boxes */
+.services__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line-dark);
+  border-left: 1px solid var(--line-dark);
+}
+
+.service {
+  position: relative;
+  /* Subgrid keeps icon, title and description rows aligned across each row of cards */
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  align-content: start;
+  row-gap: var(--space-3);
+  padding: clamp(var(--space-6), 3vw, var(--space-7)) clamp(var(--space-5), 2.4vw, var(--space-6)) clamp(var(--space-6), 3.4vw, 44px);
+  border-right: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+  transition: background-color 0.5s var(--ease);
+}
+.service::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+.service:hover { background: var(--navy-2); }
+.service:hover::before { transform: scaleX(1); }
+
+.service__icon {
+  display: grid;
+  justify-self: start;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: var(--space-2);
+  border: 1px solid rgba(201, 164, 77, 0.45);
+  border-radius: 50%;
+  color: var(--gold);
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.service:hover .service__icon { background: var(--gold); color: var(--navy); border-color: var(--gold); transform: translateY(-3px) rotate(-6deg); }
+
+.service__name { font-size: var(--fs-h3); font-weight: 600; line-height: 1.25; color: var(--ivory); text-wrap: balance; align-self: start; }
+.service__desc { color: var(--on-dark-muted); font-size: var(--fs-card); line-height: 1.7; }
+
+@media (min-width: 640px) {
+  .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .services__head { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 64px; }
+  .services__intro { justify-self: end; }
+}
+@media (min-width: 1280px) {
+  .services__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .service__name { font-size: 1.375rem; }
+}
+
+/* Closing prompt under the grid */
+.services__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-8);
+}
+.services__foot-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--ivory);
+}
+@media (max-width: 639px) {
+  .services__foot .btn { width: 100%; white-space: normal; text-align: center; }
+}

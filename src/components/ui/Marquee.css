@@ -1,0 +1,71 @@
+.marquee {
+  position: relative;
+  overflow: hidden;
+  /* soft fade at both edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+.marquee--right .marquee__track { animation-name: marquee-right; }
+.marquee:hover .marquee__track,
+.marquee.is-paused .marquee__track { animation-play-state: paused; }
+
+.marquee__group { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+.marquee__item { display: flex; align-items: center; flex: none; white-space: nowrap; }
+
+@keyframes marquee-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* ---------- Band: compact strip (hero) ---------- */
+.marquee--band .marquee__item {
+  gap: var(--space-6);
+  padding-right: var(--space-6);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ivory);
+}
+.marquee--band .marquee__sep {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+
+/* ---------- Display: large serif statement ---------- */
+.marquee--display .marquee__item {
+  gap: clamp(var(--space-6), 4vw, var(--space-9));
+  padding-right: clamp(var(--space-6), 4vw, var(--space-9));
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--ivory);
+}
+.marquee--display .marquee__item:nth-child(even) span:first-child {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201, 164, 77, 0.85);
+}
+.marquee--display .marquee__sep {
+  width: clamp(10px, 1vw, 14px);
+  height: clamp(10px, 1vw, 14px);
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none !important; transform: none; }
+}

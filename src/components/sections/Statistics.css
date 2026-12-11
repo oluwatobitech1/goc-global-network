@@ -1,0 +1,64 @@
+/* Half ivory, half navy: the panel bridges About and Services */
+.stats {
+  position: relative;
+  background: linear-gradient(180deg, var(--ivory) 0 50%, var(--navy) 50% 100%);
+}
+
+.stats__panel {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--white);
+  border-radius: var(--radius);
+  border-top: 3px solid var(--gold);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+}
+
+.stats__item {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse; /* value above label visually; label stays first for the <dl> */
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: clamp(var(--space-5), 3.2vw, var(--space-7));
+  border-color: var(--line-light);
+  border-style: solid;
+  border-width: 0;
+  transition: background-color var(--dur) var(--ease);
+}
+.stats__item:nth-child(odd) { border-right-width: 1px; }
+.stats__item:nth-child(-n + 2) { border-bottom-width: 1px; }
+.stats__item:hover { background: #fbfaf6; }
+
+.stats__value {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.375rem, 1.8rem + 2.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+.countup__suffix { color: var(--gold); margin-left: 2px; }
+
+.stats__label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.stats__label::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin-bottom: var(--space-3);
+  background: var(--gold);
+}
+
+@media (min-width: 1024px) {
+  .stats__panel { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stats__item { border-width: 0 1px 0 0 !important; }
+  .stats__item:last-child { border-right-width: 0 !important; }
+}
